@@ -5,7 +5,7 @@
   "name": "标题自动生成",
   "author": "XTLaw",
   "description": "根据首条有效输入自动生成任务标题，保留手动命名，也可随任务目标变化更新。",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "apiVersion": 3,
   "engines": {
     "lexora": ">=0.2.0 <1.0.0"

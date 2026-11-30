@@ -9,7 +9,7 @@
         "name": "标题自动生成",
         "author": "XTLaw",
         "description": "根据首条有效输入自动生成任务标题，保留手动命名，也可随任务目标变化更新。",
-        "version": "1.4.0",
+        "version": "1.4.1",
         "apiVersion": 3,
         "engines": {
           "lexora": ">=0.2.0 <1.0.0"
@@ -112,9 +112,9 @@
       "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgdmlld0JveD0iMCAwIDY0IDY0IiBmaWxsPSJub25lIj4KICA8cmVjdCB4PSIyIiB5PSIyIiB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHJ4PSIxNiIgZmlsbD0iI0U5RUVGOCIvPgogIDxyZWN0IHg9IjE0IiB5PSIxMyIgd2lkdGg9IjM0IiBoZWlnaHQ9IjQyIiByeD0iNiIgZmlsbD0iI0NBRDVFOSIvPgogIDxyZWN0IHg9IjEyIiB5PSIxMCIgd2lkdGg9IjM0IiBoZWlnaHQ9IjQyIiByeD0iNiIgZmlsbD0iI0ZGRkRGOCIgc3Ryb2tlPSIjNDU2MThCIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8cmVjdCB4PSIxOSIgeT0iMTkiIHdpZHRoPSIyMCIgaGVpZ2h0PSI1IiByeD0iMi41IiBmaWxsPSIjNDU2MThCIi8+CiAgPHBhdGggZD0iTTIwIDMyaDE0TTIwIDM5aDkiIHN0cm9rZT0iI0E2QjZDRiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBkPSJtMzMgNDYgMi04IDE0LTE0YTMuNSAzLjUgMCAwIDEgNSA1TDQwIDQzbC03IDNaIiBmaWxsPSIjRUFCODZCIiBzdHJva2U9IiM3OTU4MzgiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxwYXRoIGQ9Im00NiAyNyA1IDVNMzUgMzhsNSA1IiBzdHJva2U9IiM3OTU4MzgiIHN0cm9rZS13aWR0aD0iMiIvPgogIDxwYXRoIGQ9Im0zMyA0NiAyLTggNSA1LTcgM1oiIGZpbGw9IiNGRkZERjgiLz4KPC9zdmc+Cg==",
       "repository": "https://github.com/QAyong/xtlaw-market",
       "artifact": {
-        "url": "https://github.com/QAyong/xtlaw-market/releases/download/auto-title-v1.4.0/auto-title-1.4.0.lexora-extension",
-        "sha256": "bb516079276c010cd7776ee1e7e842d2061d929fea2fe8cb4885717d1c8f5cd8",
-        "size": 5400
+        "url": "https://github.com/QAyong/xtlaw-market/releases/download/auto-title-v1.4.1/auto-title-1.4.1.lexora-extension",
+        "sha256": "ab30a2a53e247af8eb34e76b74c653bee764582e505a1d494974b42588752873",
+        "size": 5474
       }
     },
     {
