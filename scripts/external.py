@@ -2,10 +2,11 @@
 import hashlib
 import io
 import json
+import os
 from pathlib import Path
 import re
 from urllib.error import HTTPError
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -23,7 +24,12 @@ def version(value):
 
 
 def download(url):
-    with urlopen(url, timeout=30) as response:
+    request = Request(url)
+    token = os.environ.get('GH_TOKEN')
+    if token and url.startswith('https://api.github.com/repos/'):
+        # Never forward the workflow token to redirects or asset hosts.
+        request.add_unredirected_header('Authorization', f'Bearer {token}')
+    with urlopen(request, timeout=30) as response:
         data = response.read(LIMIT + 1)
         require(len(data) <= LIMIT, 'External skill exceeds 8 MiB')
         return data

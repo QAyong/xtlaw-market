@@ -16,6 +16,8 @@ jobs:
           ref: main
           persist-credentials: false
       - run: python3 scripts/external.py
+        env:
+          GH_TOKEN: ${{ github.token }}
       - name: Propose catalog changes for human review
         env:
           GH_TOKEN: ${{ github.token }}
