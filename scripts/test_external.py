@@ -10,13 +10,16 @@ from external import update
 REG = {'id': 'tests.coach', 'repository': 'example/coach'}
 
 
-def release(version='1.0.0', corrupt=False, **changes):
+def release(version='1.0.0', corrupt=False, svg=None, **changes):
     package = io.BytesIO()
     manifest = {'id': REG['id'], 'version': version, 'schemaVersion': 1, 'apiVersion': 4,
                 'format': 'compiled', 'name': 'Coach', 'engines': {'lexora': '>=0.7.2 <1.0.0'},
                 'contributes': {'skills': [{'id': 'tests.coach.main', 'path': 'coach/SKILL.md'}]}}
     manifest.update(changes)
     with ZipFile(package, 'w') as archive:
+        if svg is not None:
+            manifest['icon'] = 'icon.svg'
+            archive.writestr('icon.svg', svg)
         archive.writestr('extension.json', json.dumps(manifest))
         archive.writestr('coach/SKILL.md', '---\nname: coach\ndescription: Test\n---\nCoach')
     data = package.getvalue()
@@ -45,6 +48,16 @@ class ExternalTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 update(plugins, REG, fetch)
         self.assertEqual(plugins, [])
+
+    def test_icon(self):
+        plugins = []
+        update(plugins, REG, release(svg='<svg xmlns="http://www.w3.org/2000/svg"><path/></svg>', author='QAyong'))
+        self.assertTrue(plugins[0]['iconUrl'].startswith('data:image/svg+xml;base64,'))
+        self.assertEqual(plugins[0]['manifest']['author'], 'QAyong')
+        for fetch in (release(icon='icon.svg'), release(svg='x' * 65537),
+                      release(svg='<svg xmlns="http://www.w3.org/2000/svg"><script/></svg>')):
+            with self.assertRaises(ValueError):
+                update([], REG, fetch)
 
     def test_unpublished(self):
         def missing(url):

@@ -17,7 +17,7 @@ XTLaw 的插件源码、市场目录和安装包发布入口。XTLaw 客户端�
 `external/<name>.json` 只登记公开 GitHub 仓库 `repository`（如 `QAyong/exam-memorization-coach`）和稳定插件 `id`。技能源码与安装包均由独立仓库维护。已审核的版本、下载地址、大小和 SHA256 固定在 `catalog/v1/index.json`。普通全量和单插件构建均离线保留这些记录。移除登记后重新构建可下架。
 
 - 首个试点为[法学生考试记忆助手](https://github.com/QAyong/exam-memorization-coach)。首个 Release 发布前只登记，不生成下载入口。
-- 当前支持单个纯技能、API 4、compiled 格式、无额外权限的包。使用 `vX.Y.Z` 正式 Release，附件命名为 `<仓库名>-X.Y.Z.lexora-extension`，压缩前后均不超过 8 MiB。包根放 `extension.json` 和可选的 `LICENSE`，其他文件放在技能目录内。不要覆盖同版本附件。
+- 当前支持单个纯技能、API 4、compiled 格式、无额外权限的包。使用 `vX.Y.Z` 正式 Release，附件命名为 `<仓库名>-X.Y.Z.lexora-extension`，压缩前后均不超过 8 MiB。包根放 `extension.json` 和可选的 `LICENSE`、`icon.svg`（静态图形，最多 64 KiB，清单中填写 `"icon": "icon.svg"`），其他文件放在技能目录内。不要覆盖同版本附件。
 - 使用 Python 3.9+ 运行 `pnpm external`，检查最新正式 Release，验证 GitHub 附件摘要、大小和包内身份后更新目录。已收录版本相同或更高时保持原记录。运行 `pnpm test` 做离线回归。
 - `Review external skill releases` 每天 UTC 02:27 检查，也可手动触发。只向 `main` 提交审核 PR，不自动合并。要由机器人创建 PR，仓库需允许 GitHub Actions 创建拉取请求。如果该权限关闭，创建 PR 步骤会失败，可使用任务摘要中的链接手动创建。关闭未合并的 PR 后，同一目录内容不会重复提单。
 - 审核时核对独立仓库的代码改动、附件及目录差异，试装并验证更新后再合并。无需在市场仓库重新发布附件。

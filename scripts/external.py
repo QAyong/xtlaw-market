@@ -1,5 +1,7 @@
 """Propose stable GitHub skill releases without executing their contents."""
+import base64
 import hashlib
+from xml.etree import ElementTree
 import io
 import json
 import os
@@ -50,16 +52,31 @@ def inspect_skill(data, identity, release):
         require(manifest['format'] == 'compiled' and manifest['apiVersion'] == 4 and
                 manifest['schemaVersion'] == 1 and manifest.get('permissions', {}) == {} and
                 set(manifest) <= {'format', 'id', 'version', 'apiVersion', 'schemaVersion', 'permissions',
-                                  'engines', 'name', 'description', 'categories', 'tags', 'contributes', 'author'},
+                                  'engines', 'name', 'description', 'categories', 'tags', 'contributes', 'author', 'icon'},
                 'Only pure API 4 skills are supported')
         require(set(manifest['contributes']) == {'skills'}, 'Unexpected contributions')
         skill, = manifest['contributes']['skills']
         require(skill['id'].startswith(identity + '.') and skill['path'] in paths and
                 re.fullmatch(r'(?:skills/)?[a-z0-9-]+/SKILL\.md', skill['path']), 'Invalid skill')
         directory = skill['path'].removesuffix('SKILL.md')
-        require(all(path in ('LICENSE', 'extension.json') or path.startswith(directory)
+        icon = manifest.get('icon')
+        require(all(path in ('LICENSE', 'extension.json', icon) or path.startswith(directory)
                     for path in paths), 'Unexpected file outside skill')
-        return manifest
+        metadata = {'manifest': manifest}
+        if 'icon' in manifest:
+            require(icon == 'icon.svg' and icon in paths, 'Expected root icon.svg')
+            svg = archive.read(icon)
+            require(0 < len(svg) <= 65536 and b'<!' not in svg and b'<?' not in svg, 'Invalid SVG')
+            root = ElementTree.fromstring(svg.decode('utf-8'))
+            ns = '{http://www.w3.org/2000/svg}'
+            require(root.tag == ns + 'svg', 'Expected SVG root')
+            for node in root.iter():
+                require(node.tag in {ns + tag for tag in ('svg', 'g', 'rect', 'circle', 'path', 'ellipse', 'polygon', 'line', 'polyline')}
+                        and all(not key.lower().startswith('on') and key not in ('style', 'href')
+                                and 'url(' not in value.lower() for key, value in node.attrib.items()),
+                        'Expected a static SVG icon')
+            metadata['iconUrl'] = 'data:image/svg+xml;base64,' + base64.b64encode(svg).decode('ascii')
+        return metadata
 
 
 def update(plugins, registration, fetch=download):
@@ -89,7 +106,7 @@ def update(plugins, registration, fetch=download):
     data = fetch(url)
     digest = hashlib.sha256(data).hexdigest()
     require(len(data) == asset['size'] and asset.get('digest') == 'sha256:' + digest, 'Asset integrity mismatch')
-    entry = {'kind': 'skill', 'source': 'listed', 'manifest': inspect_skill(data, identity, release),
+    entry = {'kind': 'skill', 'source': 'listed', **inspect_skill(data, identity, release),
              'repository': repository, 'artifact': {'url': url, 'sha256': digest, 'size': len(data)}}
     if current:
         plugins[plugins.index(current)] = entry
