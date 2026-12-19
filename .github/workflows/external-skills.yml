@@ -1,0 +1,36 @@
+name: Review external skill releases
+on:
+  schedule:
+    - cron: '27 2 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+concurrency: external-skill-review
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - run: python3 scripts/external.py
+      - name: Propose catalog changes for human review
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          index=catalog/v1/index.json
+          git diff --quiet -- "$index" && exit 0
+          branch="market/external-$(git hash-object "$index")"
+          existing=$(gh pr list --head "$branch" --state all --json number --jq 'length')
+          if [ "$existing" != 0 ]; then exit 0; fi
+          gh auth setup-git
+          if ! git ls-remote --exit-code origin "refs/heads/$branch"; then
+            git switch -c "$branch"
+            git add -- "$index"
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Update external skills (更新外部技能目录)'
+            git push origin "HEAD:refs/heads/$branch"
+          fi
+          echo "[手动创建审核 PR]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$branch?expand=1)" >> "$GITHUB_STEP_SUMMARY"
+          gh pr create --base main --head "$branch" --title '更新外部技能目录' --body '独立仓库发布了新版本。本次仅更新市场目录，请核对来源、安装包摘要和技能脚本，试装后再合并。'

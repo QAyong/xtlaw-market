@@ -87,7 +87,11 @@ const selected = new Set(process.argv.slice(2).map((argument) => {
 }))
 // A scoped release must retain the published metadata and hashes of every other plugin.
 // Rebuilding an unchanged version can otherwise point the catalog at bytes never uploaded to its Release.
-const previous = selected.size ? JSON.parse(await readFile(join(root, 'catalog/v1/index.json'), 'utf8')).plugins : []
+const external = await readdir(join(root, 'external')).catch(error => {
+  if (error.code === 'ENOENT') return []
+  throw error
+})
+const previous = selected.size || external.length ? JSON.parse(await readFile(join(root, 'catalog/v1/index.json'), 'utf8')).plugins : []
 const plugins = []
 for (const name of names) {
   if (!selected.size || selected.has(name)) {
@@ -99,6 +103,17 @@ for (const name of names) {
     assert(published, `${name}: no existing catalog entry; include it with --plugin=${name}`)
     plugins.push(published)
   }
+}
+// External releases are pinned by the reviewed catalog. Ordinary builds stay offline.
+const ids = new Set(plugins.map(plugin => plugin.manifest.id))
+for (const file of external.filter(file => file.endsWith('.json')).sort()) {
+  const { id, repository: repo } = JSON.parse(await readFile(join(root, 'external', file), 'utf8'))
+  assert(id && !ids.has(id), `${file}: missing or duplicate plugin id`)
+  ids.add(id)
+  const published = previous.find(plugin => plugin.manifest.id === id)
+  if (!published) continue // Waiting for the first approved release.
+  assert.equal(published.repository, `https://github.com/${repo}`, `${file}: repository mismatch`)
+  plugins.push(published)
 }
 await mkdir(join(root, 'catalog', 'v1'), { recursive: true })
 await writeFile(join(root, 'catalog', 'v1', 'index.json'), `${JSON.stringify({ schemaVersion: 1, plugins }, null, 2)}\n`)

@@ -17,7 +17,10 @@ test('a scoped build preserves unrelated published metadata and rejects unknown 
       await cp(path.join(root, 'scripts', script), path.join(fixture, 'scripts', script))
     const original = { manifest: { id: 'tests.other', version: '1.0.0' }, artifact: { url: 'https://example.test/published', sha256: 'a'.repeat(64), size: 42 } }
     await mkdir(path.join(fixture, 'catalog/v1'), { recursive: true })
-    await writeFile(path.join(fixture, 'catalog/v1/index.json'), JSON.stringify({ schemaVersion: 1, plugins: [original] }))
+    const external = { manifest: { id: 'tests.external' }, repository: 'https://github.com/example/skill', artifact: { sha256: 'b'.repeat(64) } }
+    await mkdir(path.join(fixture, 'external'))
+    await writeFile(path.join(fixture, 'external/skill.json'), JSON.stringify({ id: external.manifest.id, repository: 'example/skill' }))
+    await writeFile(path.join(fixture, 'catalog/v1/index.json'), JSON.stringify({ schemaVersion: 1, plugins: [original, external] }))
     for (const name of ['selected', 'other']) {
       const directory = path.join(fixture, 'plugins', name)
       await mkdir(directory, { recursive: true })
@@ -34,6 +37,10 @@ test('a scoped build preserves unrelated published metadata and rejects unknown 
     assert.match(invalid.stderr, /Unknown plugin: missing/)
     const after = JSON.parse(await readFile(path.join(fixture, 'catalog/v1/index.json'), 'utf8'))
     assert.deepEqual(after, catalog)
+    assert.deepEqual(catalog.plugins.at(-1), external)
+    execFileSync(process.execPath, ['scripts/build.mjs'], { cwd: fixture })
+    const full = JSON.parse(await readFile(path.join(fixture, 'catalog/v1/index.json'), 'utf8'))
+    assert.deepEqual(full.plugins.at(-1), external)
   }
   finally {
     await rm(fixture, { recursive: true, force: true })
