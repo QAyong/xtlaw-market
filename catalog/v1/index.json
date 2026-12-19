@@ -991,7 +991,9 @@
         "id": "p9958d195ed0a41ec833f673046b59271.exam-memorization-coach",
         "name": "法学生考试记忆助手",
         "description": "把教材、笔记和错题整理成记忆讲义或 Anki 卡片，支持法考、法硕、国考和省考备考。",
-        "version": "1.0.0",
+        "author": "QAyong",
+        "icon": "icon.svg",
+        "version": "1.0.1",
         "apiVersion": 4,
         "engines": {
           "lexora": ">=0.7.2 <1.0.0"
@@ -1001,7 +1003,6 @@
           "学习"
         ],
         "tags": [
-          "技能",
           "法考",
           "法硕",
           "公务员考试",
@@ -1017,11 +1018,12 @@
           ]
         }
       },
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgdmlld0JveD0iMCAwIDY0IDY0Ij4KICA8cmVjdCB4PSIzIiB5PSI5IiB3aWR0aD0iNDAiIGhlaWdodD0iNDYiIHJ4PSI4IiBmaWxsPSIjODM3MkY1IiB0cmFuc2Zvcm09InJvdGF0ZSgtMTAgMjMgMzIpIi8+CiAgPHJlY3QgeD0iMTIiIHk9IjgiIHdpZHRoPSI0NiIgaGVpZ2h0PSI1MiIgcng9IjEwIiBmaWxsPSIjZmZmIi8+CiAgPHJlY3QgeD0iMTUiIHk9IjExIiB3aWR0aD0iNDAiIGhlaWdodD0iNDYiIHJ4PSI3IiBmaWxsPSIjMzc1N0RCIi8+CiAgPHBhdGggZmlsbD0iI2ZmZiIgZD0iTTI0IDI0aDEzdjVIMjR6TTI0IDM0aDIydjVIMjR6TTI0IDQ0aDE2djVIMjR6Ii8+CiAgPHBhdGggZmlsbD0iIzdDM0FFRCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik00OSAxLjVDNTEgMTEgNTMgMTMgNjIuNSAxNSA1MyAxNyA1MSAxOSA0OSAyOC41IDQ3IDE5IDQ1IDE3IDM1LjUgMTUgNDUgMTMgNDcgMTEgNDkgMS41WiIvPgo8L3N2Zz4K",
       "repository": "https://github.com/QAyong/exam-memorization-coach",
       "artifact": {
-        "url": "https://github.com/QAyong/exam-memorization-coach/releases/download/v1.0.0/exam-memorization-coach-1.0.0.lexora-extension",
-        "sha256": "8c19a436c9edf7ba4ca7dc557ce540f0c9794b0268d868e6845a5b77e204aad2",
-        "size": 28807
+        "url": "https://github.com/QAyong/exam-memorization-coach/releases/download/v1.0.1/exam-memorization-coach-1.0.1.lexora-extension",
+        "sha256": "190e5c660df33d523b077eace10aa89063b3e1af4f68289baabd4f3ca5bde257",
+        "size": 29500
       }
     }
   ]
