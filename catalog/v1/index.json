@@ -1037,10 +1037,10 @@
         "description": "按待证事实组织民事、刑事和行政案件材料，生成双版证据清单、电子版和双面打印版 PDF 证据册。",
         "author": "QAyong",
         "icon": "icon.svg",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "apiVersion": 4,
         "engines": {
-          "lexora": ">=0.9.0 <1.0.0"
+          "lexora": ">=0.7.2 <1.0.0"
         },
         "categories": [
           "法律"
@@ -1064,8 +1064,8 @@
       "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9IiMxNzNENDciLz4KICA8cGF0aCBkPSJNMTAgMTlhNCA0IDAgMCAxIDQtNGgxM2w1IDZoMThhNCA0IDAgMCAxIDQgNHYyMWE0IDQgMCAwIDEtNCA0SDE0YTQgNCAwIDAgMS00LTRaIiBmaWxsPSIjRUFCNTZEIi8+CiAgPHJlY3QgeD0iMTciIHk9IjI1IiB3aWR0aD0iMzAiIGhlaWdodD0iMjciIHJ4PSIzIiBmaWxsPSIjRkZGOUVCIi8+CiAgPHBhdGggZD0iTTIzIDMyaDE2TTIzIDM4aDlNMjMgNDRoNiIgc3Ryb2tlPSIjMTczRDQ3IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxjaXJjbGUgY3g9IjQ1IiBjeT0iNDUiIHI9IjExIiBmaWxsPSIjMDk3ODZGIi8+CiAgPHBhdGggZD0ibTQwIDQ1IDMgMyA3LTciIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjwvc3ZnPgo=",
       "repository": "https://github.com/QAyong/litigation-evidence-organization",
       "artifact": {
-        "url": "https://github.com/QAyong/litigation-evidence-organization/releases/download/v1.0.0/litigation-evidence-organization-1.0.0.lexora-extension",
-        "sha256": "665c30621785e07bc2842016c72fa5e4b402ea89694966ed035571ac6850c20a",
+        "url": "https://github.com/QAyong/litigation-evidence-organization/releases/download/v1.0.1/litigation-evidence-organization-1.0.1.lexora-extension",
+        "sha256": "6ec88d11d25f19bc83e3ff25fa6044f9034d344cdad44a8f3b194e82303cd6a9",
         "size": 90530
       }
     }
