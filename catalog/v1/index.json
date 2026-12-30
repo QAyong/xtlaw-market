@@ -694,7 +694,7 @@
         "name": "Office PDF",
         "author": "XTLaw官方",
         "description": "用 PDF 编辑器打开、批注、填写表单并保存 PDF，可引用到聊天。",
-        "version": "0.1.12",
+        "version": "0.1.13",
         "icon": "icon.svg",
         "categories": [
           "办公"
@@ -744,9 +744,9 @@
       "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTcuNTAzIDEzLjAwMmEuNS41IDAgMCAwLS41LjV2M2EuNS41IDAgMCAwIDEgMHYtLjVIOC41YTEuNSAxLjUgMCAwIDAgMC0zaC0uOTk3em0uOTk3IDJoLS40OTd2LTFIOC41YS41LjUgMCAxIDEgMCAxem02LjQ5OC0xLjVhLjUuNSAwIDAgMSAuNS0uNWgxLjUwNWEuNS41IDAgMSAxIDAgMWgtMS4wMDZsLS4wMDEgMS4wMDJoMS4wMDdhLjUuNSAwIDAgMSAwIDFoLTEuMDA3bC4wMDIuNDk3YS41LjUgMCAwIDEtMSAuMDAybC0uMDAzLS45OTh2LS4wMDJsLjAwMy0yLjAwMnptLTMuNDk4LS41YS41LjUgMCAwIDAtLjUuNXYzYS41LjUgMCAwIDAgLjUuNWguNDk4YTIgMiAwIDAgMCAwLTRIMTEuNXptLjUgM3YtMmExIDEgMCAwIDEgMCAyek0yMCAyMHYtMS4xNjRjLjU5MS0uMjgxIDEtLjg4NCAxLTEuNTgyVjEyLjc1YzAtLjY5OC0uNDA5LTEuMy0xLTEuNTgydi0xLjM0YTIgMiAwIDAgMC0uNTg2LTEuNDE0bC01LjgyOS01LjgyOGEuNDkxLjQ5MSAwIDAgMC0uMDQ5LS4wNGEuNjMuNjMgMCAwIDEtLjAzNi0uMDNhMi4wNzIgMi4wNzIgMCAwIDAtLjIxOS0uMThhLjY1Mi42NTIgMCAwIDAtLjA4LS4wNDRsLS4wNDgtLjAyNGwtLjA1LS4wMjljLS4wNTQtLjAzMS0uMTA5LS4wNjMtLjE2Ni0uMDg3YTEuOTc3IDEuOTc3IDAgMCAwLS42MjQtLjEzOGMtLjAyLS4wMDEtLjA0LS4wMDQtLjA1OS0uMDA3QS42MDUuNjA1IDAgMCAwIDEyLjE3MiAySDZhMiAyIDAgMCAwLTIgMnY3LjE2OGMtLjU5MS4yODEtMSAuODg0LTEgMS41ODJ2NC41MDRjMCAuNjk4LjQwOSAxLjMgMSAxLjU4MlYyMGEyIDIgMCAwIDAgMiAyaDEyYTIgMiAwIDAgMCAyLTJ6bS0yIC41SDZhLjUuNSAwIDAgMS0uNS0uNXYtLjk5NmgxM1YyMGEuNS41IDAgMCAxLS41LjV6bS41LTEwLjV2MWgtMTNWNGEuNS41IDAgMCAxIC41LS41aDZWOGEyIDIgMCAwIDAgMiAyaDQuNXptLTEuMTIyLTEuNUgxNGEuNS41IDAgMCAxLS41LS41VjQuNjIxTDE3LjM3OCA4LjV6bS0xMi42MjggNGgxNC41YS4yNS4yNSAwIDAgMSAuMjUuMjV2NC41MDRhLjI1LjI1IDAgMCAxLS4yNS4yNUg0Ljc1YS4yNS4yNSAwIDAgMS0uMjUtLjI1VjEyLjc1YS4yNS4yNSAwIDAgMSAuMjUtLjI1eiIgZmlsbD0iI0Q0NEM0NyIvPjwvc3ZnPgo=",
       "repository": "https://github.com/QAyong/xtlaw-market",
       "artifact": {
-        "url": "https://github.com/QAyong/xtlaw-market/releases/download/office-pdf-v0.1.12/office-pdf-0.1.12.lexora-extension",
-        "sha256": "85104957557d36c2d93dbece4998571be614c187022bc0f1878da49e3691d5a6",
-        "size": 11375908
+        "url": "https://github.com/QAyong/xtlaw-market/releases/download/office-pdf-v0.1.13/office-pdf-0.1.13.lexora-extension",
+        "sha256": "88eb38a15ff3d804bfe82741c4a99fe045d99e3b7135adef1b081c26bab5311b",
+        "size": 11376132
       }
     },
     {
@@ -818,7 +818,7 @@
         "name": "Office XLSX",
         "author": "XTLaw官方",
         "description": "用 Sheets 编辑器打开、编辑并保存 XLSX，可引用到聊天。",
-        "version": "0.3.21",
+        "version": "0.3.22",
         "icon": "icon.svg",
         "categories": [
           "办公"
@@ -867,9 +867,9 @@
       "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTguNzUgMTEuNWg2LjVjLjk2NiAwIDEuNzUuNzg0IDEuNzUgMS43NXY0QTEuNzUgMS43NSAwIDAgMSAxNS4yNSAxOWgtNi41QTEuNzUgMS43NSAwIDAgMSA3IDE3LjI1di00YzAtLjk2Ni43ODQtMS43NSAxLjc1LTEuNzV6bS0uMjUgMS43NXYxLjI1SDEwVjEzSDguNzVhLjI1LjI1IDAgMCAwLS4yNS4yNXptMCAyLjc1djEuMjVjMCAuMTM4LjExMi4yNS4yNS4yNUgxMFYxNkg4LjV6bTMgMHYxLjVoMy43NWEuMjUuMjUgMCAwIDAgLjI1LS4yNVYxNmgtNHptNC0xLjV2LTEuMjVhLjI1LjI1IDAgMCAwLS4yNS0uMjVIMTEuNXYxLjVoNHpNMTMuNTg1IDIuNTg2YS40OTEuNDkxIDAgMCAwLS4wNDktLjA0YS42My42MyAwIDAgMS0uMDM2LS4wM2EyLjA3MiAyLjA3MiAwIDAgMC0uMjE5LS4xOGEuNjUyLjY1MiAwIDAgMC0uMDgtLjA0NGwtLjA0OC0uMDI0bC0uMDUtLjAyOWMtLjA1NC0uMDMxLS4xMDktLjA2My0uMTY2LS4wODdhMS45NzcgMS45NzcgMCAwIDAtLjYyNC0uMTM4Yy0uMDItLjAwMS0uMDQtLjAwNC0uMDU5LS4wMDdBLjYwNS42MDUgMCAwIDAgMTIuMTcyIDJINmEyIDIgMCAwIDAtMiAydjE2YTIgMiAwIDAgMCAyIDJoMTJhMiAyIDAgMCAwIDItMlY5LjgyOGEyIDIgMCAwIDAtLjU4Ni0xLjQxNGwtNS44MjktNS44Mjh6TTE4IDIwLjVINmEuNS41IDAgMCAxLS41LS41VjRhLjUuNSAwIDAgMSAuNS0uNWg2VjhhMiAyIDAgMCAwIDIgMmg0LjV2MTBhLjUuNSAwIDAgMS0uNS41em0tLjYyMi0xMkgxNGEuNS41IDAgMCAxLS41LS41VjQuNjIxTDE3LjM3OCA4LjV6IiBmaWxsPSIjNDQ4MzYxIi8+PC9zdmc+Cg==",
       "repository": "https://github.com/QAyong/xtlaw-market",
       "artifact": {
-        "url": "https://github.com/QAyong/xtlaw-market/releases/download/office-xlsx-v0.3.21/office-xlsx-0.3.21.lexora-extension",
-        "sha256": "492845583ff49088d962bcfa4668618c0e8fc8819a0b79ba2974247a38f2574a",
-        "size": 7900855
+        "url": "https://github.com/QAyong/xtlaw-market/releases/download/office-xlsx-v0.3.22/office-xlsx-0.3.22.lexora-extension",
+        "sha256": "a48b553d333768a6812f2854da567b2134f631665ca0542fb6c626b834e79645",
+        "size": 7901380
       }
     },
     {
